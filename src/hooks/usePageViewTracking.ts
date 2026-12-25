@@ -30,18 +30,13 @@ export function usePageViewTracking() {
 
   useEffect(() => {
     if (!isPublicPath(location.pathname)) return;
-    // Protect synchronous browser API access too: a rejected request is not
-    // the only way tracking can fail (Safari may deny storage access).
-    try {
-      if (sessionStorage.getItem(SESSION_VISIT_KEY)) return;
+    if (typeof sessionStorage === 'undefined') return;
+    if (sessionStorage.getItem(SESSION_VISIT_KEY)) return;
 
-      const visitorId = getOrCreateVisitorId();
-      sessionStorage.setItem(SESSION_VISIT_KEY, '1');
-      analyticsApi.trackSiteVisit(visitorId).catch(() => {
-        // Non-blocking; analytics must not affect navigation.
-      });
-    } catch {
-      // Skip optional tracking when browser capabilities are unavailable.
-    }
+    sessionStorage.setItem(SESSION_VISIT_KEY, '1');
+    const visitorId = getOrCreateVisitorId();
+    analyticsApi.trackSiteVisit(visitorId).catch(() => {
+      // Non-blocking; analytics must not affect navigation.
+    });
   }, [location.pathname]);
 }

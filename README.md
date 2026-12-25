@@ -97,14 +97,6 @@ Start all services:
 docker compose up -d --build
 ```
 
-The web container builds the frontend and serves `dist` with Nginx on port
-18080. It forwards `/api/` to the API container and supports direct navigation
-to React Router routes. Keep the public reverse proxy pointed at port 18080;
-do not run the Vite development server for the production domain.
-
-`VITE_API_URL` and `VITE_GA_MEASUREMENT_ID` are supplied at build time from the
-root `.env`. Rebuild the web image after changing them.
-
 Run database migrations (required after pull — includes `page_views` for admin analytics):
 
 ```bash
@@ -182,14 +174,8 @@ npm run build
 Run end-to-end tests:
 
 ```bash
-npm run test:e2e:install
 npm run test:e2e
 ```
-
-Tests cover Chromium, desktop WebKit, and mobile Safari emulation. Startup
-regression tests also check missing `crypto.randomUUID` and denied browser
-storage. These tests use a production build served by Vite preview; production
-Docker deployments use Nginx.
 
 Run lint checks:
 
