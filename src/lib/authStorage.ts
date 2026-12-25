@@ -12,10 +12,9 @@ export interface StoredAdminAuth {
 }
 
 function parseStored(): StoredAdminAuth | null {
-  if (typeof localStorage === 'undefined') return null;
-  const raw = localStorage.getItem(AUTH_KEY);
-  if (!raw) return null;
   try {
+    const raw = localStorage.getItem(AUTH_KEY);
+    if (!raw) return null;
     return JSON.parse(raw) as StoredAdminAuth;
   } catch {
     return null;
